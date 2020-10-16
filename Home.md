@@ -12,7 +12,7 @@
     * [注意事项](https://github.com/er10yi/MagiCude/wiki/User-Guide#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
     * [FAQ](https://github.com/er10yi/MagiCude/wiki/User-Guide#qa)
     * [微信讨论组](https://github.com/er10yi/MagiCude/wiki/User-Guide#%E5%BE%AE%E4%BF%A1%E8%AE%A8%E8%AE%BA%E7%BB%84)
-* [开发说明](https://github.com/er10yi/MagiCude/wiki/Kingfisher-2.0-Migration-Guide)
+* [开发说明](https://github.com/er10yi/MagiCude/wiki/Develop-Guide)
 * [最佳实践](https://github.com/er10yi/MagiCude/wiki/Best-Practice)
 
 ## 升级
