@@ -1,1 +1,1 @@
-[快速部署](https://github.com/er10yi/MagiCude/wiki/Fast-Installation-Guide) -  [快速上手指南](https://github.com/er10yi/MagiCude/wiki/Getting-Started-Guide) -  [FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ)
+[快速部署](https://github.com/er10yi/MagiCude/wiki/Fast-Installation-Guide) - [快速上手指南](https://github.com/er10yi/MagiCude/wiki/Getting-Started-Guide) - [最佳实践](https://github.com/er10yi/MagiCude/wiki/Best-Practice) - [FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ)
