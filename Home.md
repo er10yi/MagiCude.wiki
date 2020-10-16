@@ -17,7 +17,7 @@
 
 ## 升级
 
-* [升级说明](https://github.com/10yi/MagiCude/wiki/Update-Guide)
+* [升级说明](https://github.com/er10yi/MagiCude/wiki/Update-Guide)
 
 ## Communication
 
