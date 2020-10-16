@@ -1,0 +1,1 @@
+[快速部署](https://github.com/er10yi/MagiCude/wiki/Fast-Installation-Guide) -  [FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ)
