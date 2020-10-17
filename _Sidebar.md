@@ -1,3 +1,4 @@
+# [Home](https://github.com/er10yi/MagiCude/wiki)
 ## 开始
 
 * [部署指南](https://github.com/er10yi/MagiCude/wiki/Installation-Guide)
