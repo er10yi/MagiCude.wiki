@@ -1,6 +1,6 @@
 ## 开始
 
-* [快速部署](https://github.com/er10yi/MagiCude/wiki/Fast-Installation-Guide)
+* [部署指南](https://github.com/er10yi/MagiCude/wiki/Installation-Guide)
 * [快速上手指南](https://github.com/er10yi/MagiCude/wiki/Getting-Started-Guide)
 
 ## 文档
