@@ -39,4 +39,4 @@
 密码：见newPass.txt（admin那行，用户名是MagiCude，不是admin）
 ```
 
-![登录页面](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/%E7%99%BB%E5%BD%95%E9%A1%B5%E9%9D%A2.png )
+![登录页面](https://github.com/er10yi/MagiCude/blob/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/%E7%99%BB%E5%BD%95%E5%9B%BE.png )
