@@ -55,7 +55,7 @@ firewall-cmd --state
 
 系统仅需以下端口，即可正常运行；如果有更多的端口需求，如本地访问服务器数据库或Redis，可参考下文脚本说明
 
-![生产环境防火墙配置](./生产环境防火墙配置.png)
+![生产环境防火墙配置](https://github.com/er10yi/MagiCude/blob/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E9%98%B2%E7%81%AB%E5%A2%99%E9%85%8D%E7%BD%AE.png)
 
 ### center防火墙配置脚本说明
 
