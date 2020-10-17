@@ -1,26 +1,12 @@
 # 魔方-MagiCude 使用说明
 
-by [贰拾壹](https://github.com/er10yi )
+## 技术栈及部分功能简介
 
-赋予数据无限可能：分布式端口扫描、资产安全管理、实时威胁监控与通知、高效漏洞闭环、漏洞wiki、邮件报告通知、poc框架，and more!
-
-## 前言
-
-### 起名来源
-
-三阶魔方的变化有```(8!*3^8*12!*2^12)/(3*2*2)=43,252,003,274,489,856,000``` 约等于4.3*10^19，即4325亿亿种变化，寓意数据也有无限种使用方式。
-
-随着企业发展规模变大，企业拥有越来越多的服务器和虚拟服务器，安全人员每天耗费大量的精力在杂乱无章的资产上，但得到的结果是微乎其微，投入与产出不成正比。如何高效的获取服务器IP、端口信息、web信息、url链接、漏洞等资产信息，并对其进行有效的安全管理，如何建立漏洞wiki并自动闭环漏洞，减少安全部门与业务部门的沟通，如何及时发送资产信息和处理结果给负责人进行整改并自动确认整改完成，如何有效获取DHCP的办公机IP与用户关联，成为难题。
-
-魔方-MagiCude给出了一个解决方案，魔方-MagiCude以下简称魔方。
-
-### 技术栈及部分功能简介
-
-技术栈
+**技术栈**
 
 1. Spring boot 微服务架构，agent可分布式部署
 2. Redis、Quartz、MySQL、RabbitMQ、Docker
-3. VUE（前端模板基于https://github.com/PanJiaChen/vue-admin-template） 其实有很大的改动
+3. VUE，基于[前端模板](https://github.com/PanJiaChen/vue-admin-template)有很大的改动
 4. 图表统计基于echarts
 5. JDK 15
 6. python3.9
@@ -36,338 +22,30 @@ by [贰拾壹](https://github.com/er10yi )
 | 漏洞wiki           | 包含完整的漏洞描述和修复方案，后续将增加用户前端开放给项目组自行学习 |
 | 其他功能           | 1.Agent基于nmap、masscan的端口扫描，center后续将提供api接入其他系统端口扫描结果及漏洞扫描结果。<br/>2.基于nse插件、自定义插件的安全扫描<br/>3.基于自定义http爬虫的http/https服务，类http服务，未知服务版本的web页面信息抓取，页面链接抓取<br/>4.基于RabbitMQ的任务分发和检测结果收集<br/>5.分布式agent<br/>6.漏洞实时提醒、汇总邮件提醒，资产汇总邮件提醒，可标记高危资产<br/>7.**双击```GenPass.bat```，一键初始化所有密码，杜绝默认密码** |
 
-### 编码说明
+## 编码说明
 
 所有内容编码均为utf-8
 
 ## 当前存在的问题
 
 1. 登录口存在爆破
-4. 未全部做数据合法性校验，所填数据要合法
-
-## 部署
-
-### 账号密码表格
-
-deploy目录下双击```GenPass.bat```，相关密码会自动生成，并保存在newPass.txt，新的配置文件和启动脚本会自动复制到MagiCude目录
-
-|     软件      |   账号   |     密码      |
-| :-----------: | :------: | :-----------: |
-|   RabbitMQ    | magicude | 见newPass.txt |
-|     MySQL     |   root   | 见newPass.txt |
-|     Redis     |          | 见newPass.txt |
-|    Eureka     | magicude | 见newPass.txt |
-| druid monitor | magicude | 见newPass.txt |
-|     mail      | 前端设置 |   前端设置    |
-|      key      |          | 见newPass.txt |
-|   管理后台    | MagiCude | 见newPass.txt |
-
-### 目录结构
-
-```shell
-deploy
-│  GenPass.bat # Windows下用于执行GenPass.jar，*uinx直接执行GenPass.bat里面的内容就行了
-│  GenPass.jar # 支持jre1.8+，用于生成新密码、配置文件、初始化脚本，并自动复制到MagiCude目录下
-│  newPass.txt # 执行GenPass.jar后生成，各个软件的密码(包括管理后台)，请妥善保存
-│
-├─defaultConf # 默认配置文件夹
-│      agent.yml # agentapp.jar运行的配置文件，下同
-│      center.yml # centerapp.jar运行的配置文件，下同
-│      eureka.yml # eurekaapp.jar运行的配置文件，下同
-│      initAgentEnvironmentAndStart.sh # 用于初始化agent环境，多agent部署时用到，下同
-│      initDataAndStart.sh # 用于初始化center数据并启动系统，下同
-│      initCenterEnvironmentAndStart.sh # 用于初始化center环境和数据并启动系统，下同
-│      initMySQL.sh # 用于初始化docker的MySQL，下同
-│      initRMQ.sh # 用于初始化docker的RabbitMQ，下同
-│      magicude # 简化版的操作脚本，用于系统启动后操作，start|stop|restart|status，下同
-│      magicude.sql # 用于初始化数据库，下同
-│      runAgent.sh # 用于启动agent，下同
-│      stopAgent.sh # 用于停止agent，下同
-│      util.sh # 包含环境变量，Python版本，java版本，日志打印
-│      uninstall.sh # 卸载脚本
-│
-└─MagiCude # 部署需要的目录，包含初始化后的启动脚本和数据库文件，未说明的如上
-    │  agent.yml ****执行GenPass.jar后生成****
-    │  agentapp.jar # agent jar包
-    │  center.yml ****执行GenPass.jar后生成****
-    │  centerapp.jar # center jar包
-    │  eureka.yml ****执行GenPass.jar后生成****
-    │  eurekaapp.jar # eureka 注册中心jar包
-    │  initAgentEnvironmentAndStart.sh ****执行GenPass.jar后生成****
-    │  initDataAndStart.sh ****执行GenPass.jar后生成****
-    │  initCenterEnvironmentAndStart.sh ****执行GenPass.jar后生成****
-    │  initMySQL.sh ****执行GenPass.jar后生成****
-    │  initRMQ.sh ****执行GenPass.jar后生成****
-    │  runAgent.sh ****执行GenPass.jar后生成****
-    │  stopAgent.sh ****执行GenPass.jar后生成****
-    │  magicude ****执行GenPass.jar后生成****
-    │  util.sh ****执行GenPass.jar后生成****
-        │  uninstall.sh ****执行GenPass.jar后生成****
-    ├─agent # agentapp.jar 启动后才会产生
-    │  └─logs # agent的日志文件，如果启动失败，可查看error的日志
-    ├─center # centerapp.jar 启动后才会产生
-    │  └─logs # center 的日志文件，如果系统启动失败，可查看error的日志
-    ├─report # 资产报告和漏洞报告
-    │  ├─asset # 资产报告，系统启动后，发送资产报告之后才会产生
-    │  └─vuln # 漏洞报告，系统启动后，发送漏洞报告之后才会产生
-    │
-    ├─db # 初始化后的数据文件
-    │      magicude.sql ****执行GenPass.jar后生成****
-    │
-    ├─dist # 后台静态文件
-    │  └─static
-    │      │
-    │      └─js
-    │         app.8dd2740b.js # 前端API接口地址在这
-    ├─nginx
-    │      default.conf # docker nginx配置文件
-    │
-    └─operation # center的手动操作脚本，可以用magicude脚本替代，见上文
-            checkDockerImageStatus.sh # 检查docker容器"nginxApp" "magicude_mysql" "magicude_redis" "magicude_rabbitmq"的运行状态，如果没有运行，会尝试重启一次
-            dockerStopService.sh # 停止docker中的"nginxApp" "magicude_mysql" "magicude_redis" "magicude_rabbitmq"容器
-            getStatus.sh # 获取center所有jar的运行状态
-            restartAll.sh # kill掉nmap和masscan，重启docker容器，重启center所有服务：eurekaapp.jar centerapp.jar agentapp.jar
-            runCenterService.sh # 启动center所有服务：eurekaapp.jar centerapp.jar agentapp.jar
-            stopAll.sh # kill掉nmap和masscan，停止docker中的"nginxApp" "magicude_mysql" "magicude_redis" "magicude_rabbitmq"容器，停止center所有服务：eurekaapp.jar centerapp.jar agentapp.jar
-            stopCenterService.sh # 停止center所有服务：eurekaapp.jar centerapp.jar agentapp.jar
-```
-
-### center与agent部署
-
-### 生成配置文件
-
-下载部署包（Releases页面）解压后，deploy目录下双击```GenPass.bat```（Windows下，*uinx/mac直接执行```GenPass.bat```里面的内容就行了），将在当前目录生成newPass.txt，新的配置文件和初始化脚本会自动复制到MagiCude目录下
-
-#### center
-
-1. 将```MagiCude```上传到服务器root目录下
-
-2. 终端执行```sh initCenterEnvironmentAndStart.sh```，初始化环境和数据并启动系统，按提示选择center的ip即可
-
-
-运行后会在当前目录生成一个center文件夹，里面是center的日志
-
-发送邮件报告时，会在当前目录生成report文件夹，里面包含asset（资产报告）和vuln（漏洞报告）
-
-docker的一些使用操作，现在不需要执行
-
-```shell
-# 删除镜像
-docker rmi 镜像/镜像id
-# 删除容器
-docker rm 容器/容器id
-# 启动容器
-docker start 容器/容器id
-# 停止容器
-docker stop 容器/容器id
-# 查看容器日志
-docker logs -f 容器
-# 重启docker
-systemctl restart docker
-```
-
-#### agent
-
-如果agent与center不在同一台服务器
-
-1. agent服务器的root目录下新建```MagiCude```目录，将以下文件上传到```MagiCude```目录
-
-```shell
-agent.yml
-agentapp.jar
-initAgentEnvironmentAndStart.sh
-runAgent.sh
-stopAgent.sh
-uninstall.sh
-util.sh
-```
-
-2. 然后执行初始化agent环境并启动agent，按提示输入center的ip即可
-
-```shell
-sh initAgentEnvironmentAndStart.sh
-```
-
-3. 等待agent注册即可
-
-运行后会在当前目录生成一个agent文件夹，里面是agent的日志
-
-### 防火墙配置
-
-#### 开启iptables
-
-* 上述初始化脚本会关闭防火墙
-
-```shell
-echo "**********关闭防火墙**********"
-systemctl stop firewalld.service # firewalld
-systemctl disable firewalld.service # firewalld
-systemctl stop iptables.service # iptables
-systemctl disable iptables.service # iptables
-```
-
-* 如果是生产服务器，建议配置防火墙，以iptables为例，firewall自行搜索配置
-
-1. 停用firewall，如果已是iptables，跳过此步骤
-
-```shell
-systemctl stop firewalld.service 
-systemctl disable firewalld.service
-firewall-cmd --state
-```
-
-2. 安装iptables，如果已安装，跳过此步骤
-
-```shell
- yum -y install -y iptables iptables-services
- systemctl start iptables.service # 运行
- systemctl enable iptables.service # 开机启动
-```
-
-* 确认已成功运行
-
-```shell
- service iptables status
-```
-
-![运行iptables](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/运行iptables.png)
-
-#### 运行的程序及端口
-
-|       软件        |               端口               |   备注    |
-| :---------------: | :------------------------------: | :-------: |
-|   eurekaapp.jar   |               8686               |  服务器   |
-|   centerapp.jar   |               9001               |  服务器   |
-|   centerapp.jar   |                53                | 服务器dns |
-|   agentapp.jar    |               9991               |  服务器   |
-|  magicude_mysql   |               3306               |  docker   |
-|  magicude_redis   |               6379               |  docker   |
-| magicude_rabbitmq | 4369 5671 5672 15671 15672 25672 |  docker   |
-|     nginxApp      |                80                |  docker   |
-
-**注意：直接在服务器INPUT链上限制docker的端口是没用的，需要在docker的转发链上限制**
-
-* 一些操作，这里不需要执行
-
-```shell
-iptables --line -nvL INPUT # 查看服务器防火墙规则
-iptables -D INPUT num # 删除服务器防火墙第几num条规则（需要明确的数字）
-service iptables save # 保存服务器防火墙规则
-service iptables restart # 重启服务器防火墙
-
-iptables -L DOCKER -n --line-number # 查询DOCKER表并显示规则编号
-iptables -D DOCKER num # 删除DOCKER表第几num条规则（需要明确的数字）
-```
-
-#### center
-
-```shell
-# 这里是iptables的规则，agent的ip和本机出口ip按实际修改
-# 1.禁止访问8686、9001、9991
-iptables -I INPUT -p tcp --dport 8686 -j DROP -m comment --comment "禁止访问8686端口"
-iptables -I INPUT -p tcp --dport 9001 -j DROP -m comment --comment "禁止访问9001端口"
-iptables -I INPUT -p tcp --dport 9991 -j DROP -m comment --comment "禁止访问9991端口" # 如果center服务器上没有部署agent，这条不执行也可以
-# 2.增加127.0.0.1对8686、9001、9991的访问
-iptables -I INPUT -s 127.0.0.1 -p tcp --dport 8686 -j ACCEPT -m comment --comment "localhost对8686端口的访问"
-iptables -I INPUT -s 127.0.0.1 -p tcp --dport 9001 -j ACCEPT -m comment --comment "localhost对9001端口的访问"
-iptables -I INPUT -s 127.0.0.1 -p tcp --dport 9991 -j ACCEPT  -m comment --comment "localhost对9001端口的访问" # 如果center服务器上没有部署agent，这条不执行也可以
-# 3.增加agent对8686端口的访问，如有多个agent，需要加多个
-iptables -I INPUT -s agent 1的ip -p tcp --dport 8686 -j ACCEPT -m comment --comment "agent1对8686端口的访问"
-iptables -I INPUT -s agent 2的ip -p tcp --dport 8686 -j ACCEPT -m comment --comment "agent2对8686端口的访问"
-# 4.增加本机出口ip对8686、9001、9991的访问
-iptables -I INPUT -s 本机出口ip -p tcp --dport 9001 -j ACCEPT -m comment --comment "本机出口ip对9001端口的访问"
-iptables -I INPUT -s 本机出口ip -p tcp --dport 8686 -j ACCEPT -m comment --comment "本机出口ip对8686端口的访问"
-iptables -I INPUT -s 本机出口ip -p tcp --dport 9991 -j ACCEPT -m comment --comment "本机出口ip对9991端口的访问" # 这条不加也行，agent只与center通信
-service iptables save
-service iptables restart
-
-```
-
-```shell
-# 这里是iptables的DOCKER规则，本机出口ip和agent的ip按实际修改
-# 需要保持Accept -> Reject -> docker Accept的顺序
-# 1.docker启动所需软件
-# 2.插入规则
-iptables -I DOCKER -p tcp --dport 80 -j REJECT
-iptables -I DOCKER -p tcp --dport 3306 -j REJECT
-iptables -I DOCKER -p tcp --dport 25672 -j REJECT
-iptables -I DOCKER -p tcp --dport 15672 -j REJECT
-iptables -I DOCKER -p tcp --dport 15671 -j REJECT
-iptables -I DOCKER -p tcp --dport 5672 -j REJECT
-iptables -I DOCKER -p tcp --dport 5617 -j REJECT
-iptables -I DOCKER -p tcp --dport 4369 -j REJECT
-iptables -I DOCKER -p tcp --dport 6379 -j REJECT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 80 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 3306 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 6379 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 25672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 15672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 15671 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 5672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 5617 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s 本机出口ip --dport 4369 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 6379 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 25672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 15672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 15671 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 5672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 5617 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 1的ip --dport 4369 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 6379 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 25672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 15672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 15671 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 5672 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 5617 -j ACCEPT
-iptables -I DOCKER -p tcp -m tcp -s agent 2的ip --dport 4369 -j ACCEPT
-
-```
-
-#### agent
-
-``` shell
-# center的ip和本机出口ip按实际修改
-# 1.禁止对9991的访问
-iptables -I INPUT -p tcp --dport 9991 -j DROP
-# 2.增加127.0.0.1对9991的访问
-iptables -I INPUT -s 127.0.0.1 -p tcp --dport 9991 -j ACCEPT -m comment --comment "localhost对9991端口的访问"
-# 3.增加center对9991的访问
-iptables -I INPUT -s center的ip -p tcp --dport 9991 -j ACCEPT  -m comment --comment "center对9991端口的访问"
-# 4.增加本机出口ip对9991的访问（其实没啥必要，agent只与center通信）
-iptables -I INPUT -s 本机出口ip -p tcp --dport 9991 -j ACCEPT -m comment --comment "本机出口ip对9991端口的访问"
-```
-
-#### 参考
-
-```shell
-iptables --line -nvL INPUT # 查看服务器防火墙规则
-```
-
-![center防火墙规则](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/center防火墙规则.png)
-
-```shell
-iptables -L DOCKER -n --line-number # 查询DOCKER表并显示规则编号
-```
-
-![center docker防火墙规则](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/center docker防火墙规则.png)
-
-### Eureka确认服务已注册
-
-访问http://192.168.12.128:8686/，使用Eureka的账号密码登录，确认服务已注册
-
-![eureka服务](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/eureka服务.png)
-
-### 确认agent已在线
-
-任务信息-Agent![agent在线](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/agent在线.png)
+2. 未全部做数据合法性校验，所填数据要合法
 
 ## 功能详细介绍及使用说明
 
-访问服务器ip并登录，当前是http://192.168.12.128/
+### 服务器软件运行说明
+
+1. centerapp.jar，运行后会在当前目录生成一个center文件夹，里面是center的日志；发送邮件报告时，会在当前目录生成report文件夹，里面包含asset（资产报告）和vuln（漏洞报告）
+
+2. agentapp.jar，运行后会在当前目录生成一个agent文件夹，里面是agent的日志
+
+### 登录
+
+访问服务器ip并登录
 
 ```
 账号：MagiCude
-密码：见newPass.txt
+密码：见newPass.txt（admin那行，用户名是MagiCude，不是admin）
 ```
 
 ### 基本功能
@@ -380,19 +58,19 @@ iptables -L DOCKER -n --line-number # 查询DOCKER表并显示规则编号
 
 #### 页面查询等操作
 
-![页面查询等](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/页面查询等.png)
+![页面查询等](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/页面查询等.png)
 
-![页面查询等2](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/页面查询等2.png)
+![页面查询等2](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/页面查询等2.png)
 
 #### 页面新增/编辑
 
 1. 新增，**如果输入框带搜索功能，需要手动选择之后才能新增，不然会新增空值**
 
-   ![页面新增](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/页面新增.png)
+   ![页面新增](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/页面新增.png)
 
 2. 编辑
 
-   ![页面编辑](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/页面编辑.png)
+   ![页面编辑](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/页面编辑.png)
 
 若无其他说明，每个页面基本功能基本如上述所示
 
@@ -432,11 +110,11 @@ iptables -L DOCKER -n --line-number # 查询DOCKER表并显示规则编号
 
 编辑/新增时，输入框会有具体的说明
 
-再次强调，由于后端未全部做数据完整性校验，**数据格式需要遵循格式说明**
+由于后端未全部做数据完整性校验，**数据格式需要遵循格式说明**
 
 如果不明确默认值，可留空新增后查看，然后再重新编辑即可
 
-![新增任务格式说明](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/新增任务格式说明.png)
+![新增任务格式说明](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/新增任务格式说明.png)
 
 ##### 新建任务
 
@@ -448,7 +126,13 @@ selfd/nse -> 检测结果-检测结果
 httpp -> 检测结果-web信息/web和url信息/url
 ```
 
-1. 支持nmap、mass、mass2Nmap、nse、selfd、httpp六种任务类型
+1. 支持以下六种任务类型：
+
+   端口扫描：nmap、mass、mass2Nmap
+
+   插件扫描：nse、selfd
+
+   页面抓取：httpp
 
    | 任务类型  | 说明                                                         |
    | --------- | ------------------------------------------------------------ |
@@ -456,10 +140,10 @@ httpp -> 检测结果-web信息/web和url信息/url
    | mass      | 调用masscan执行端口扫描；结果包含ip、端口、协议、状态等信息  |
    | mass2Nmap | 先调用masscan执行端口扫描，再调用nmap对masscan扫描的结果进行端口详细信息扫描；结果包含ip、端口、协议、状态、服务、版本等信息 |
    | nse       | 调用nmap的nse插件进行安全检测，前端可以配置nse插件；结果包含ip端口、漏洞名称、插件名称、风险、检测结果等信息 |
-   | selfd     | 调用自定义插件进行安全检测；结果包含ip端口、漏洞名称、插件名称、风险、检测结果等信息 |
+   | selfd     | 调用自定义插件进行安全检测，前端可以配置selfd python3及http访问的json插件；结果包含ip端口、漏洞名称、插件名称、风险、检测结果等信息 |
    | httpp     | 对：like http、为空、null、tcpwrapped、unknown、包含?的端口服务和版本，进行http页面爬取（非JS动态页面）；结果包含ip端口，web title，body内容，http头的server、xpoweredby、setcookie、认证方式，页面所有链接等信息 |
 
-2. 支持nse、selfd、httpp三种指定任务的检测类型
+2. 支持nse、selfd、httpp三种指定任务的检测类型（可理解为普通的扫描器）
 
    | 检测类型 | 说明                                                         |
    | -------- | ------------------------------------------------------------ |
@@ -485,7 +169,7 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 1. **新建namp任务**
 
-![nmap指定ip](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/nmap指定ip.png)
+![nmap指定ip](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/nmap指定ip.png)
 
 新建mass和mass2Nmap任务与此类似
 
@@ -495,11 +179,11 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 * 新建安全检测任务，即对资产ip端口进行安全检测，已nse任务为例，selfd任务类似
 
-![新建nse1](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/新建nse1.png)
+![新建nse1](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/新建nse1.png)
 
 保存后才能选择插件
 
-![新建nse2](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/新建nse2.png)
+![新建nse2](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/新建nse2.png)
 
 * 对指定任务进行安全检测，即对指定任务的任务ip端口进行安全检测任务
 
@@ -507,7 +191,7 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 #### 查看任务状态
 
-![查看任务状态1](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/查看任务状态1.png)
+![查看任务状态1](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/查看任务状态1.png)
 
 只有nmap、mass、mass2Nmap任务有PID，其他没有
 
@@ -525,7 +209,7 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 可查看指定ip的所有信息，包括部门, 项目信息, 联系人, 资产ip, 资产端口, 主机信息, 位置信息, 漏洞检测结果, web信息, url信息等信息（如果有的话）
 
-![资产ip](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/资产ip.png)
+![资产ip](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/资产ip.png)
 
 安全检测白名单：不会对该ip及ip的端口进行nse、selfd、httpp（端口扫描不受影响，如果不想扫描某个ip，需要加到任务的排除ip中）
 
@@ -537,7 +221,7 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 可查看指定ip的所有信息，包括部门, 项目信息, 联系人, 资产ip, 资产端口, 主机信息, 位置信息, 漏洞检测结果, web信息, url信息等信息（如果有的话）
 
-![资产端口](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/资产端口.png)
+![资产端口](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/资产端口.png)
 
 #### 主机
 
@@ -553,9 +237,9 @@ mac地址、OS类型、OS版本、类型字段暂时没有使用
 
 查看检测的漏洞信息，及检测结果对应的漏洞
 
-![检测结果1](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/检测结果1.png)
+![检测结果1](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/检测结果1.png)
 
-![检测结果2](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/检测结果2.png)
+![检测结果2](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/检测结果2.png)
 
 #### web和url信息，url
 
@@ -585,7 +269,9 @@ mac地址、OS类型、OS版本、类型字段暂时没有使用
 
 **如果批量导入的数据包含```|```，则只能手动添加**
 
-导入的数据需要符合以下格式，前端也有提示，可下载批量导入数据的模板或实际的数据进行导入
+导入的数据需要符合以下格式，前端也有提示，可下载批量[导入数据的模板](https://github.com/er10yi/MagiCude/tree/master/%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E6%95%B0%E6%8D%AE)或实际的数据进行导入
+
+
 
 1. 部门项目信息联系人
 
@@ -629,11 +315,15 @@ mac地址、OS类型、OS版本、类型字段暂时没有使用
    逗号后面没有空格
    如果要导入InterScanner的结果https://github.com/er10yi/InterScanner，需修改成当前格式
    ip[[端口,协议,状态,服务,版本],[端口,协议,状态,服务,版本]]
+   ip不存在会新增，避免使用新增C段甚至B段的格式，会导致整个C段或B段的ip都导入数据库
    ```
 
    * 实际格式参考
 
    ```
+   192.168.2.1
+   192.168.2.2-192.168.2.11
+   192.168.3.0/24
    192.168.1.1[[1111,tcp,open,service22,version],[2222,udp,open,ssh,sshversion]]
    ```
 
@@ -645,13 +335,13 @@ mac地址、OS类型、OS版本、类型字段暂时没有使用
    ip不存在会新增
    ip:主机名信息
    ```
-   
+
    * 实际格式参考
-   
+
    ```
    192.168.1.1:work-testhostname.cor.com
    ```
-   
+
 5. 漏洞分类
 
    * 格式说明 
@@ -1211,15 +901,10 @@ others
 5. OracleWeakPass插件会导致oracle账户锁定...建议不要在生产环境使用
 6. 其他注意事项，遵循之前章节里描述的
 
-## Q/A
-
-[FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ)
-
-
 ## 微信讨论组
 
 扫描下方二维码，关注公众号，回复**自己的微信号+魔方**，即刻拥有！
 
-![qrcode_for_Septemberend](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/qrcode_for_Septemberend.jpg)
+![qrcode_for_Septemberend](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/qrcode_for_Septemberend.jpg)
 
  
