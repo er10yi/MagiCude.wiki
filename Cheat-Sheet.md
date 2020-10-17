@@ -33,7 +33,7 @@ iptables -D DOCKER num # 删除DOCKER表第几num条规则（需要明确的数�
 [来源参考](https://blog.csdn.net/qq_38232598/article/details/91346392)，host文件加入以下
 ```
 # GitHub Start 
-140.82.113.3      github.com
+#140.82.113.3      github.com
 140.82.114.20     gist.github.com
 
 151.101.184.133    assets-cdn.github.com
