@@ -14,7 +14,7 @@
 
 以**任务信息-任务**为例，页面查询等操作
 
-![页面查询等](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/页面查询等.png)
+![页面查询等](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/页面查询等.png)
 
 ## 钉钉机器人推送
 
@@ -61,15 +61,15 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 目标ip为服务器本机地址127.0.0.1，全端口扫描
 
-![快速1](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速1.png)
+![快速1](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速1.png)
 
 开始任务
 
-![快速2](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速2.png)
+![快速2](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速2.png)
 
 查看ip及端口
 
-![快速3](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速3.png)
+![快速3](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速3.png)
 
 ## 插件扫描任务-以selfd任务为例
 
@@ -77,7 +77,7 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 新建
 
-![快速4](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速4.png)
+![快速4](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速4.png)
 
 开始任务，同nmap任务一样操作
 
@@ -85,7 +85,7 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 查看扫描结果
 
-![快速5](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速5.png)
+![快速5](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速5.png)
 
 ## httpp任务
 
@@ -93,13 +93,13 @@ httpp -> 检测结果-web信息/web和url信息/url
 
 新建
 
-![快速6](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速6.png)
+![快速6](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速6.png)
 
 开始任务，同nmap任务一样操作
 
 查看扫描结果
 
-![快速7](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速7.png)
+![快速7](https://github.com/er10yi/MagiCude/raw/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/快速7.png)
 
 ## 邮件资产报告/漏洞报告
 
