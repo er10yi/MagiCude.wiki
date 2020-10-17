@@ -1,6 +1,5 @@
 # 魔方-MagiCude 开发说明
 
-by [贰拾壹](https://github.com/er10yi )
 
 ## 前言
 
@@ -37,7 +36,7 @@ by [贰拾壹](https://github.com/er10yi )
 | mysql 8.0.21   | 服务器安装，部署脚本自动安装                                 |
 | nginx 1.19.3   | 服务器安装，部署脚本自动安装                                 |
 | rabbitmq 3.8.9 | 服务器安装，部署脚本自动安装                                 |
-| JEP            | https://github.com/ninia/jep，Java执行Python插件代码，本地安装，见下文说明 |
+| JEP            | https://github.com/ninia/jep Java执行Python插件代码，本地安装，见下文说明 |
 | python 3.9     | 需要安装JEP，Mac和Windows下安装JEP方式不一样，见下文说明     |
 | nmap           | 本地手动安装                                                 |
 | masscan        | 本地手动安装                                                 |
@@ -184,7 +183,7 @@ vscode配置文件参考，打开命令面板，搜索 open settings.json，按�
 
    jep也在```site-packages/jep```下，名称为```jep.dll```
 
-5. 后端项目clone到本地 https://github.com/er10yi/MagiCude，使用idea导入，修改jdk、python、maven相关信息
+5. 后端项目clone到本地 https://github.com/er10yi/MagiCude 使用idea导入，修改jdk、python、maven相关信息
 
    * **非常重要：本机运行时，需要将agent、center、eureka的的pom.xml文件的resources标签注释掉，否则将没有对应的运行配置文件；如果导出成jar包，需要把resources标签加回来**
 
@@ -232,11 +231,11 @@ eureka、center、agent三个都是使用docker，Dockerfile见各根目录
 
    由于没有配置私服的地址，执行命令时会报错
 
-   ![build报错](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/build报错.png)
+   ![build报错](https://github.com/er10yi/MagiCude/blob/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/build%E6%8A%A5%E9%94%99.png)
 
    jar包大小正常就可以，输出的jar包在根目录的target文件夹下，注意文件大小
 
-   ![三个jar包](https://github.com/er10yi/MagiCude/tree/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE/三个jar包.png)
+   ![三个jar包](https://github.com/er10yi/MagiCude/blob/master/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E5%9B%BE1/%E4%B8%89%E4%B8%AAjar%E5%8C%85.png)
 
 ## dist文件生成
 
@@ -255,7 +254,7 @@ VSCode使用npm脚本```build:prod```生成dist文件
 
 **1.下载最新部署包环境**
 
-前往 https://github.com/er10yi/MagiCude/tree/master/deploy 下载最新的部署包环境
+前往 https://github.com/er10yi/MagiCude/raw/master/deploy 下载最新的部署包环境
 
 **2.替换前端dist**
 
