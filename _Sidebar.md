@@ -23,7 +23,7 @@
 ## Communication
 
 * [FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ)
-* [Submit an issue](https://github.com/10yi/MagiCude/issues/new)
+* [Submit an issue](https://github.com/er10yi/MagiCude/issues/new)
 * [Open a pull request](https://github.com/er10yi/MagiCude/compare)
 
 ## Information
