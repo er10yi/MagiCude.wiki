@@ -15,6 +15,7 @@
 * [开发说明](https://github.com/er10yi/MagiCude/wiki/Develop-Guide)
 * [最佳实践](https://github.com/er10yi/MagiCude/wiki/Best-Practice)
 * [公测宣传文章](https://github.com/er10yi/MagiCude/wiki/%E5%85%AC%E6%B5%8B%E5%AE%A3%E4%BC%A0%E6%96%87%E7%AB%A0)
+* [备忘录](https://github.com/er10yi/MagiCude/wiki/Cheat-Sheet)
 
 ## 升级
 
