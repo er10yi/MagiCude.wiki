@@ -15,6 +15,7 @@
     * [微信讨论组](https://github.com/er10yi/MagiCude/wiki/User-Guide#%E5%BE%AE%E4%BF%A1%E8%AE%A8%E8%AE%BA%E7%BB%84)
 * [开发说明](https://github.com/er10yi/MagiCude/wiki/Develop-Guide)
 * [最佳实践](https://github.com/er10yi/MagiCude/wiki/Best-Practice)
+* [备忘录](https://github.com/er10yi/MagiCude/wiki/Cheat-Sheet)
 
 ## 升级
 
