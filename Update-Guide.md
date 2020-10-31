@@ -1,3 +1,7 @@
+## 前端更新说明（实验性）
+1. 将dist.*.zip更新包和update.sh上传到center服务器的MagiCude目录下
+2. 执行update.sh(首次升级需要手动选服务器ip)
+
 ## v2.0.2更新到v2.0.20
 release页面下载v2.0.20部署包解压
 
