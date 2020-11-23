@@ -1,3 +1,35 @@
+## v2.0.20更新到v2.0.28
+
+release页面下载[v2.0.28](https://github.com/er10yi/MagiCude/releases/tag/v2.0.28)部署包解压
+
+center端：
+1. 复制```deploy\MagiCude```的以下文件到center服务器
+   ```shell
+   centerapp.jar
+   agentapp.jar
+   update.sh
+   update.zip
+   ```
+2. center服务器```MagiCude```下执行
+   ```shell
+   ./magicude restart # 重启服务
+   sh update.sh # 升级前端
+   ```
+agent端:
+1. 复制```deploy\MagiCude```的以下文件到center服务器
+   ```
+   agentapp.jar
+   ```
+2. 复制```deploy\defaultConf```的以下文件到center服务器
+   ```
+   stopAgent.sh
+   ```
+3. agent服务器```MagiCude```下执行
+   ```shell
+   sh stopAgent.sh # 停止agent
+   sh runAgent.sh # 启动agent
+   ```
+
 ## 前端更新说明（实验性）
 1. 将dist.*.zip更新包和update.sh上传到center服务器的MagiCude目录下
 2. 执行update.sh(首次升级需要手动选服务器ip)
