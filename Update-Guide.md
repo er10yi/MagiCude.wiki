@@ -3,7 +3,7 @@
 release页面下载[v2.0.28](https://github.com/er10yi/MagiCude/releases/tag/v2.0.28)部署包解压
 
 center端：
-1. 复制```deploy\MagiCude```的以下文件到center服务器
+1. 复制```deploy\MagiCude```的以下文件到center服务器MagiCude目录
    ```shell
    centerapp.jar
    agentapp.jar
@@ -16,11 +16,11 @@ center端：
    sh update.sh # 升级前端
    ```
 agent端:
-1. 复制```deploy\MagiCude```的以下文件到agent服务器
+1. 复制```deploy\MagiCude```的以下文件到agent服务器MagiCude目录
    ```
    agentapp.jar
    ```
-2. 复制```deploy\defaultConf```的以下文件到agent服务器
+2. 复制```deploy\defaultConf```的以下文件到agent服务器MagiCude目录
    ```
    stopAgent.sh
    ```
