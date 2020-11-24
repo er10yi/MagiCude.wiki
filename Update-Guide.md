@@ -16,11 +16,11 @@ center端：
    sh update.sh # 升级前端
    ```
 agent端:
-1. 复制```deploy\MagiCude```的以下文件到center服务器
+1. 复制```deploy\MagiCude```的以下文件到agent服务器
    ```
    agentapp.jar
    ```
-2. 复制```deploy\defaultConf```的以下文件到center服务器
+2. 复制```deploy\defaultConf```的以下文件到agent服务器
    ```
    stopAgent.sh
    ```
