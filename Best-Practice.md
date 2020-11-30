@@ -76,10 +76,10 @@
 部署后，```/root/MagiCude```下的```magicude```为可执行文件，用法：
 
 ```
-https://github.com/er10yi/MagiCude/raw/master/magicude start 启动魔方，重启系统时，需要手动启动魔方
-https://github.com/er10yi/MagiCude/raw/master/magicude stop 停止魔方
-https://github.com/er10yi/MagiCude/raw/master/magicude restart 重启魔方
-https://github.com/er10yi/MagiCude/raw/master/magicude status 查看魔方状态，无法登陆时，可先查看状态，再查看日志
+./magicude start 启动魔方，重启系统时，需要手动启动魔方
+./magicude stop 停止魔方
+./magicude restart 重启魔方
+./magicude status 查看魔方状态，无法登陆时，可先查看状态，再查看日志
 ```
 
 #### operation目录下的脚本
