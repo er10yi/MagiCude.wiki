@@ -185,7 +185,7 @@ vscode配置文件参考，打开命令面板，搜索 open settings.json，按�
 
 5. 后端项目clone到本地 https://github.com/er10yi/MagiCude 使用idea导入，修改jdk、python、maven相关信息
 
-   * **非常重要：本机运行时，需要将agent、center、eureka的的pom.xml文件的resources标签注释掉，否则将没有对应的运行配置文件；如果导出成jar包，需要把resources标签加回来**
+   * **非常重要：本机运行时，需要将agent、center、eureka的pom.xml文件的resources标签注释掉，否则将没有对应的运行配置文件；如果导出成jar包，需要把resources标签加回来**
 
      ```xml
      <resources>
@@ -198,7 +198,7 @@ vscode配置文件参考，打开命令面板，搜索 open settings.json，按�
      </resources>
      ```
 
-   * 将agent.yml、center.yml、eureka.yml三个文件使用部署包生成的替换
+   * 将agent.yml、center.yml、eureka.yml三个文件使用部署包生成的替换，**并把文件放到对应的```src/main/resources/```目录下**
 
    * 修改替换后的agent.yml，```absolutePath:```修改成第三步中的绝对路径（注意key之后有个空格）；```httpValidateApi:```修改ip成本地非127.0.0.1的ip；```dnsValidateIp:```修改ip成本地非127.0.0.1的ip
 
