@@ -58,7 +58,7 @@
 
 15. Q：系统已经启动，但是忘记修改前端api地址，访问ip，登录提示Network Error 怎么办？
 
-    A：浏览器F12，查看登录请求访问的地址是否127.0.0.1，如果是，则前端api地址没有修改，将修改api地址后的app.xxx.js覆盖服务器上MagiCude\dist\static\js\app.xxx.js的文件，之后执行```docker restart nginxApp```重启nginxApp即可，此时浏览器需要清除缓存或新开一个隐私窗口访问，登录请求的地址才是修改后的；如果登录请求访问的地址不是127.0.0.1，已经是服务器ip，请参照Q14。
+    A：浏览器F12，查看登录请求访问的地址是否127.0.0.1，如果是，则前端api地址（baseURL）没有修改，将修改api地址后的app.xxx.js覆盖服务器上MagiCude\dist\static\js\app.xxx.js的文件，之后执行```docker restart nginxApp```重启nginxApp即可，此时浏览器需要清除缓存或新开一个隐私窗口访问，登录请求的地址才是修改后的；如果登录请求访问的地址不是127.0.0.1，已经是服务器ip，请参照Q14。
     
 16. Q：一键部署脚本initCenterEnvironmentAndStart.sh成功执行，但是访问前端登录时提示Network Error，查看center的error日志，发现java.sql.SQLSyntaxErrorException: Unknown database 'magicude'异常，怎么办？
 
