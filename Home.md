@@ -21,9 +21,9 @@
 
 * [升级说明](https://github.com/er10yi/MagiCude/wiki/Update-Guide)
 
-## Communication
+## 问题交流
 
-* [FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ) page is a good place to see whether your question is already asked.
+* [常见问题 FAQ](https://github.com/er10yi/MagiCude/wiki/FAQ) page is a good place to see whether your question is already asked.
 * [Submit an issue](https://github.com/er10yi/MagiCude/issues/new) if you found a bug or have a feature request.
 * [Open a pull request](https://github.com/er10yi/MagiCude/compare) when you prepared to contribute. Before that, it is encouraged to open an issue to discuss.
 
