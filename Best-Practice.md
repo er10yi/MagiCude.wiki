@@ -90,7 +90,7 @@
 
 统计信息已合并到首页，资产等折线图每天统计一次，如需修改统计的周期，可在 **[设置-定时任务-统计报表数据]** 修改cron表达式，其他饼图均为实时数据。
 
-![1首页](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/1首页.jpg)
+![1首页](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/1首页.jpg)
 
 **资产ip获取的方式：**
 
@@ -137,19 +137,19 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 1. 任务管理-任务-新建任务，并选择扫描类型  **[端口扫描]** 。
 
-![nmap1](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/2nmap1.jpg)
+![nmap1](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/2nmap1.jpg)
 
 2. 选择任务类型  **[nmap]** 。
 
-![nmap2](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/3nmap2.jpg)
+![nmap2](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/3nmap2.jpg)
 
 3. 选择  **[手动填写的ip或域名]** ，**并填写目标。**
 
-![nmap3](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/4nmap3.jpg)
+![nmap3](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/4nmap3.jpg)
 
 4. 保存后，手动点 **[开始]** 即可开始执行任务，下文中的其他任务执行与此相同，将不再说明。
 
-![nmap4](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/5nmap4.jpg)
+![nmap4](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/5nmap4.jpg)
 
 5. 任务开始后，可手动点 **[获取状态]** ，查看任务状态，也可以等页面刷新状态；可点 **[停止]** 结束当前任务，可点 **[重新开始]** 开始一个子任务。
 
@@ -161,7 +161,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 没有显示的列，可点 **[增加显示]**  勾选显示的列，检测结果-web信息与此相同。
 
-![增加显示](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/6显示列.jpg)
+![增加显示](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/6显示列.jpg)
 
 以上为单个扫描任务，新建，执行，查看结果的全过程，后续其他类型的任务，与此类似。
 
@@ -187,7 +187,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 3. 如有排除ip，写在排除ip即可，格式遵循[格式:单个ip,ip段,CIDR,举例: 192.168.1.1,192.168.2.1-192.168.2.100,192.168.3.0/24]。
 4. 如需周期扫描， **[cron任务]** 设置为true，并选择合适的cron表达式即可，可以点 **[解析]** 查看cron表达式的执行时间。
 
-![新建nmap全端口](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/7新建nmap全端口.jpg)
+![新建nmap全端口](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/7新建nmap全端口.jpg)
 
 其他：
 
@@ -195,7 +195,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 2. 一次性执行的cron任务，cron表达式需要指定到年月日，如下图。
 
-![一次cron](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/8一次cron.jpg)
+![一次cron](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/8一次cron.jpg)
 
 3. 排除dp中ip，指的是将数据中的资产ip都排除，此时不会扫描已在数据库中的ip，默认不会排除数据库中的ip。
 4. 结果合并到资产，默认true，此时，任务结果和资产管理中都有ip和端口信息，如果选择false(需要手动点成true，再点成false)，则扫描结果不会出现在资产管理中，安全扫描的结果与此类似。
@@ -205,7 +205,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 1. 新建任务的步骤与 **[nmap 指定ip、全端口分组示例]** 的1.2.3类似。
 2. 此时需要展开高级选项，端口填写**regular**即可。
 
-![nmap常规](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/9nmap常规.jpg)
+![nmap常规](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/9nmap常规.jpg)
 
 3. 保存后，点开始，即可执行任务。
 
@@ -217,7 +217,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 2. 此时需要展开高级选项，端口需要手动填写，格式遵循[80,443,1-1001]。
 
-![nmap指定端口](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/10nmap指定端口.jpg)
+![nmap指定端口](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/10nmap指定端口.jpg)
 
 其他：如需设置选项，线程数量，ip分组大小，排除ip，周期扫描等，参考 **[nmap 全端口扫描]** 中提到的。
 
@@ -227,7 +227,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 2. 此时需要展开高级选项，选项指定为 **-sn** 。
 
-![nmap主机发现](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/11nmap主机发现.jpg)
+![nmap主机发现](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/11nmap主机发现.jpg)
 
 其他：此时默认一个一组，建议ip填写/16或/24的段，不建议填写单个ip，如需设置线程数量，周期扫描等，参考 **[nmap 全端口扫描]** 中提到的。
 
@@ -237,7 +237,7 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 2. 此时需要展开高级选项，选项指定为 **-sU** 。
 
-![nmap udp](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/12nmap%20udp.jpg)
+![nmap udp](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/12nmap%20udp.jpg)
 
 其他：如需设置，端口，数量，ip分组大小，排除ip，周期扫描等，参考 **[nmap 全端口扫描]** 中提到的。
 
@@ -291,15 +291,15 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 1. 任务管理-任务-新建任务，并选择扫描类型  **[端口扫描]** 。
 
-![mass1](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/13%20mass1.jpg)
+![mass1](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/13%20mass1.jpg)
 
 2. 任务类型选择  **[mass]。**
 
-![mass2](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/14%20mass2.jpg)
+![mass2](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/14%20mass2.jpg)
 
 3. 填写ip，ip遵循格式[格式:单个ip,ip段,CIDR, 举例: 192.168.1.1,192.168.2.1-192.168.2.100,192.168.3.0/24]，保存即可开始执行任务。
 
-![mass3](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/15%20mass3.jpg)
+![mass3](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/15%20mass3.jpg)
 
 其他：
 
@@ -315,15 +315,15 @@ nmap、mass2Nmap类型的任务结束后，可配置的检测任务（可理解�
 
 1. 任务管理-任务-新建任务，并选择扫描类型  **[端口扫描]** 。
 
-![m2n](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/16%20m2n1.jpg)
+![m2n](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/16%20m2n1.jpg)
 
 2. 任务类型选  **[mass2Nmap]。**
 
-![m2n](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/17%20m2n2.jpg)
+![m2n](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/17%20m2n2.jpg)
 
 3. 填写ip，ip遵循格式[格式:单个ip,ip段,CIDR, 举例: 192.168.1.1,192.168.2.1-192.168.2.100,192.168.3.0/24]，保存即可开始执行任务。
 
-![m2n](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/18%20m2n3.jpg)
+![m2n](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/18%20m2n3.jpg)
 
 其他：
 
@@ -368,22 +368,22 @@ nmap -sn主机发现不能使用该模式，以nmap类型任务执行结束后�
 1. 按上文说明，如 **[nmap 指定ip、全端口分组示例]** ，任务执行结束后，此时要扫到端口，检测类型任务才会执行。
 2. 鼠标移到 **[增加显示列]** ，勾选 **[检测类型]** ，此时检测类型的列将在类型后显示。
 
-![nmaps](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/19%20nmaps1.jpg)
+![nmaps](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/19%20nmaps1.jpg)
 
 3. 等待任务扫描结束后，点击 **[编辑]** 打开编辑框，并按实际选择检测的类型，这里选择了三个。
 
-![nmaps](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/20%20nmaps2.jpg)
+![nmaps](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/20%20nmaps2.jpg)
 
 3. 保存后，再重新点击 **[编辑]** 打开编辑框，可选择插件。
 
-![nmaps](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/21%20nmaps3.jpg)
+![nmaps](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/21%20nmaps3.jpg)
 
 4. 如不选择插件，则默认启用所有已选检测类型的插件(httpp没有插件)。
 5. 检测列，点击 **[开始]** 即可执行任务，此时会新建三个子任务：nse、selfd，httpp（如果有的话），示例中只有两个。
 
-![nmaps](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/22%20nmaps4-1.jpg)
+![nmaps](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/22%20nmaps4-1.jpg)
 
-![nmaps](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/22%20nmaps4.jpg)
+![nmaps](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/22%20nmaps4.jpg)
 
 6. 结果可到 **[检测结果]** 中查看。
 
@@ -393,15 +393,15 @@ mass2Nmap任务执行完成后，开启检测任务与此类似。
 
 1. 任务管理-新建任务，扫描类型选  **[安全扫描]** 。
 
-![selfd](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/23%20selfd1.jpg)
+![selfd](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/23%20selfd1.jpg)
 
 2. 任务类型选  **[selfd]** ，此时下一步，将新建一个任务。
 
-![selfd](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/24%20selfd2.jpg)
+![selfd](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/24%20selfd2.jpg)
 
 3. 选择目标  **[数据中的ip]** 后，即可展开高级选择，或选择插件，如不需要高级选项，也不需要指定插件（启用所有插件），则保存后，手动点 **[开始]** 即可执行任务。
 
-![selfd](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/25%20selfd3.jpg)
+![selfd](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/25%20selfd3.jpg)
 
 4. 结果可在  **[检测结果-检测结果中查看]** ，如果有漏洞，首页中的检测结果饼图也会更新。
 
@@ -409,11 +409,11 @@ mass2Nmap任务执行完成后，开启检测任务与此类似。
 
 1. 在任务执行的最后一步，选择插件。
 
-![selfd](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/26%20selfd4.jpg)
+![selfd](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/26%20selfd4.jpg)
 
 2. 如果已经保存，则点击 **[编辑]** ，即可查看插件选择页面，可以启用或禁用插件。
 
-![selfd](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/27%20selfd5.jpg)
+![selfd](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/27%20selfd5.jpg)
 
 其他：cron任务周期扫描可参考 **[nmap 全端口扫描]** 。
 
@@ -421,7 +421,7 @@ mass2Nmap任务执行完成后，开启检测任务与此类似。
 
 与 **[数据库中的ip：selfd自定义插件任务]** 类似，只不过任务类型选 **[nse]。**
 
-![nse](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/28%20nse1.jpg)
+![nse](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/28%20nse1.jpg)
 
 其他：选择设置和cron任务周期扫描可参考 **[nmap 全端口扫描]。**
 
@@ -429,15 +429,15 @@ mass2Nmap任务执行完成后，开启检测任务与此类似。
 
 1. 任务管理-新建任务，扫描类型选  **[安全扫描]** 。
 
-![httpp](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/29%20httpp1.jpg)
+![httpp](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/29%20httpp1.jpg)
 
 2. 任务类型选  **[httpp]** ，此时下一步不会新建一个任务，最后一步保存后才会新建。
 
-![httpp](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/30%20httpp2.jpg)
+![httpp](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/30%20httpp2.jpg)
 
 3. 选择  **[数据库中的ip]** 后，可展开高级选项，此时仅能设置数量和cron周期扫描，cron任务周期扫描可参考 **[nmap 全端口扫描]** 。
 
-![httpp](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/31%20httpp3.jpg)
+![httpp](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/31%20httpp3.jpg)
 
 4. 结果可到  **[检测结果-web信息/url]** 查看。
 
@@ -453,39 +453,39 @@ mass2Nmap任务执行完成后，开启检测任务与此类似。
 
 1. 项目信息-新增，输入项目信息后，会搜索当前是否存在该名称，需要手动点击选择，保存后才能编辑部门和负责人。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/32%20项目1.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/32%20项目1.jpg)
 
 2. 此时部门和负责人都不存在，需要手动新增。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/33%20项目2.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/33%20项目2.jpg)
 
 3. 新增部门和联系人之后，再选择部门，选择负责人并增加关联。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/34%20项目3.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/34%20项目3.jpg)
 
 4. 保存后即可看到当前部门，项目信息，负责人的关联。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/35%20项目4.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/35%20项目4.jpg)
 
 #### 手动增加ip和部门，项目信息，联系人的关联
 
 此时已经建立部门，项目信息，联系人的关联，但是还没跟资产ip关联，需要手动给对应的ip增加关联。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/36%20项目3.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/36%20项目3.jpg)
 
 之后就能看到当前ip的部门，项目，联系人等信息。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/37%20项目4.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/37%20项目4.jpg)
 
 #### 批量导入部门，项目，联系人
 
-所有批量导入在 **[设置-批量导入]** ，批量导入的模板可在 GitHub页面[批量导入数据](https://github.com/er10yi/MagiCude/tree/master/%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E6%95%B0%E6%8D%AE)下载；也可以鼠标悬停在各个功能点名称上，会有说明，保存成txt后编辑上传也可以。
+所有批量导入在 **[设置-批量导入]** ，批量导入的模板可在 GitHub页面[批量导入数据](https://github.com/er10yi/MagiCude/tree/master-old/%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E6%95%B0%E6%8D%AE)下载；也可以鼠标悬停在各个功能点名称上，会有说明，保存成txt后编辑上传也可以。
 
 以直接下载的模板为例。
 
 1. 导入 **[部门项目信息联系人]** ，导入前，只有测试部门和测试项目部，上文已说明。
 
-![项目](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/38%20项目5.jpg)
+![项目](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/38%20项目5.jpg)
 
 2. 在 **[设置-批量导入-部门项目信息联系人]** 导入后，可点击 **[资产管理-项目信息]** 查看当前导入的部门、项目信息、联系人等。
 3. 其他跟联系信息相关的，可到 **[设置-联系信息管理]** 查看。
@@ -508,7 +508,7 @@ mass2Nmap任务执行完成后，开启检测任务与此类似。
 
 在 **[设置-批量导入-ip端口]** 导入上述txt文件，即可将2.1的ip，2.2-2.11的ip，1.1的1111和2222端口信息导入资产中。
 
-![ip1](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/39%20ip1.jpg)
+![ip1](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/39%20ip1.jpg)
 
 其他：其他端口扫描的结果，需要整理上述规范格式才能导入，如[interscanner](https://github.com/er10yi/InterScanner)的数据（可将逗号和空格替换成逗号，即变成可导入数据）。
 
@@ -523,7 +523,7 @@ eve项目部|192.168.2.1
 
 将上述文件保存成txt，在 **[设置-批量导入-项目信息ip]** 导入，ip也可以cidr。
 
-![ip](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/40%20ip3.jpg)
+![ip](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/40%20ip3.jpg)
 
 此时，ip和项目关联已建立。
 
@@ -531,7 +531,7 @@ eve项目部|192.168.2.1
 
 按照格式说明编辑txt目标后，在 **[设置-批量导入-ip主机域名]** 导入即可。
 
-![ip](https://github.com/er10yi/MagiCude/raw/master/最佳实践pic/41%20ip4.jpg)
+![ip](https://github.com/er10yi/MagiCude/raw/master-old/最佳实践pic/41%20ip4.jpg)
 
 经过以上步骤，可以手动或批量导入部门、项目信息、ip、ip端口、主机/域名信息等。
 
