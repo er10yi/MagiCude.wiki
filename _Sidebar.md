@@ -29,6 +29,6 @@
 
 ## Information
 
-* [Change Log](https://github.com/er10yi/MagiCude/blob/master/ChangeLog.md)
+* [Change Log](https://github.com/er10yi/MagiCude/blob/main/ChangeLog.md)
 
 
