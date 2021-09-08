@@ -2,7 +2,7 @@
 
 1. 下载部署包
 
-   根据系统支持，下载对应的```deploy-*.tar.gz```部署包（```*```指的是对应的系统）和```update.sql```文件，下载完成后本地解压，解压后的文件下文简称**本地文件**
+   根据系统支持，[下载](https://github.com/er10yi/MagiCude/releases/tag/v2.2-preview3)对应的```deploy-*.tar.gz```部署包（```*```指的是对应的系统）和```update.sql```文件，下载完成后本地解压，解压后的文件下文简称**本地文件**
 
 2. center端更新
 
