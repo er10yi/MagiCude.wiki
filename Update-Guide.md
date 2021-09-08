@@ -1,3 +1,61 @@
+## 预览版2更新到预览版3
+
+1. 下载部署包
+
+   根据系统支持，下载对应的```deploy-*.tar.gz```部署包（```*```指的是对应的系统）和```update.sql```文件，下载完成后本地解压，解压后的文件下文简称**本地文件**
+
+2. center端更新
+
+   * 删除或备份旧的前端文件，这里直接备份，服务器执行
+
+     ```mv /root/MagiCude/nginx/dist /root/MagiCude/nginx/dist.bak```
+
+   * 修改数据库
+
+     默认MySQL的root不支持远程登录，新增了magicude与root同密码，但magicude用户仅有magicde数据库的select,insert,update,delete权限，需要ssh登录center服务器
+
+     1. 进入MySQL容器 ```docker exec -it magicude_mysql bash```
+
+     2. MySQL容器内执行```mysql -u root -p```并输入``` newPass.txt```中MySQL的密码
+     3. 进入MySQL shell后，将```update.sql```中的内容复制到MySQL shell执行即可
+
+   * 更新前端文件
+
+     将本地文件```MagiCude/nginx/```的```dist```文件夹复制到服务器 ```/root/MagiCude/nginx/```
+
+   * 更新jar包
+
+     将本地文件```MagiCude```下的```agentapp.jar```，```centerapp.jar```复制到服务器```/root/MagiCude```（覆盖服务器的文件）
+
+   * 重启服务
+
+     服务器```/root/MagiCude```下执行```./magicude restart```
+     
+   * 重新导入python插件
+
+     1. 服务重启后，登录web前端，插件库筛选所有python插件，全选后删除
+
+     2. [下载新的python插件](https://github.com/er10yi/MagiCude/tree/main/%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E6%95%B0%E6%8D%AE)
+     3. [数据管理-批量导入-python插件]，导入新的Python插件
+
+3. agent端更新
+
+   * 更新jar包
+
+     将本地文件```MagiCude```下的```agentapp.jar```复制到服务器```/root/MagiCude```（覆盖服务器的文件）
+     
+   * 重启agent服务
+   
+     ```shell
+     ./stopAgent.sh
+     ./runAgent.sh
+     ```
+
+### 其他
+
+```Confluence RCE(CVE-2021-26084)```插件可到[github页面web插件](https://github.com/er10yi/MagiCude/tree/main/%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E6%95%B0%E6%8D%AE)下载，并在[数据管理-批量导入-web插件]导入
+
+***
 
 ## v2.0.28更新到v2.1
 
